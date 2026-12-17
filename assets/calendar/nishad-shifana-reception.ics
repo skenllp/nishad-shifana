@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Nishad & Shifana//Wedding Reception//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nishad & Shifana - Wedding Reception
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:reception-20270111-nishad-shifana@wedding-invitation
+DTSTAMP:20261217T000000Z
+DTSTART:20270111T103000Z
+DTEND:20270111T143000Z
+SUMMARY:Wedding Reception - Nishad & Shifana
+DESCRIPTION:Together with their families\, Nishad & Shifana invite you to c
+ elebrate their wedding reception.\n\nMonday\, 11 January 2027 (02 Sha'ban 
+ 1448)\n4:00 PM - 8:00 PM\n\nDirections: https://www.google.com/maps/search
+ /?api=1&query=V.K.+Auditorium+Kumaranellur\n\nContact: +91 8089650992
+LOCATION:V.K. Auditorium\, Kumaranellur
+URL:https://www.google.com/maps/search/?api=1&query=V.K.+Auditorium+Kumaran
+ ellur
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Wedding Reception tomorrow - Nishad & Shifana
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Wedding Reception today at 4:00 PM - V.K. Auditorium
+END:VALARM
+END:VEVENT
+END:VCALENDAR
