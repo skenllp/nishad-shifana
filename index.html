@@ -752,7 +752,7 @@ body.page-open #music-toggle{ opacity:1; }
           <div class="names"><span class="rel">D/o</span>Mr. Musthafa<span class="amp">&amp;</span>Mrs. Bushara</div>
         </div>
         <div class="divider reveal" style="margin:26px auto;"></div>
-        <address class="family-home reveal">Cheenikkaparambil House,<br>Nellippadi, Padinjarangadi</address>
+        <address class="family-home reveal">Cheenikkaparambil House</address>
       </div>
 
     </div>
@@ -824,7 +824,7 @@ body.page-open #music-toggle{ opacity:1; }
       <div class="divider reveal" style="margin:30px auto;"></div>
       <div class="closing-from-label reveal">With Best Compliments From</div>
       <div class="closing-from reveal">Hyzin &amp; Fathima Nyha</div>
-      <a class="closing-contact reveal" href="tel:+918089650992" aria-label="Call +91 8089650992"><span class="k">Contact:</span>+91 8089650992</a>
+      <!-- <a class="closing-contact reveal" href="tel:+918089650992" aria-label="Call +91 8089650992"><span class="k">Contact:</span>+91 8089650992</a> -->
     </div>
   </section>
 
@@ -960,6 +960,34 @@ function blockScroll(e){ e.preventDefault(); }
 document.addEventListener('touchmove', blockScroll, { passive:false });
 document.addEventListener('wheel', blockScroll, { passive:false });
 
+// Gentle auto-scroll from the hero down to the footer; any touch/wheel/key input hands control back
+const AUTO_SCROLL_PX_PER_SEC = 45;
+function startAutoScroll(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pos = window.scrollY, last = performance.now(), active = true;
+  const stopEvents = ['wheel','touchstart','mousedown','keydown'];
+  function stop(){
+    active = false;
+    stopEvents.forEach(ev => window.removeEventListener(ev, stop));
+  }
+  stopEvents.forEach(ev => window.addEventListener(ev, stop, { passive:true }));
+  function step(now){
+    if(!active) return;
+    const dt = Math.min(now - last, 100) / 1000;
+    last = now;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if(!document.hidden){
+      // if the guest scrolled by other means (scrollbar drag), respect it
+      if(Math.abs(window.scrollY - pos) > 3) return stop();
+      pos = Math.min(pos + AUTO_SCROLL_PX_PER_SEC * dt, max);
+      window.scrollTo({ top: pos, behavior: 'instant' });
+    }
+    if(pos >= max - 1) return stop();
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 function openGate(){
   if(gateOpened) return;
   gateOpened = true;
@@ -975,6 +1003,7 @@ function openGate(){
   page.classList.add('visible');
   document.body.classList.add('page-open');
   startReveal();
+  setTimeout(startAutoScroll, 2500);
 
   setTimeout(()=>{
     gate.classList.add('gone');
